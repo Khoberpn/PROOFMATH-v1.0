@@ -1,0 +1,60 @@
+name: PROOFMATH CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  native-c17:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure Native C17 (ASan/UBSan)
+        run: cmake -S . -B build -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Debug -DPROOFMATH_ENABLE_SANITIZERS=ON
+      - name: Build Native C17
+        run: cmake --build build --config Debug
+      - name: Run CTest Suite
+        run: ctest --test-dir build --output-on-failure
+      - name: Upload CTest Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctest-report
+          path: build/Testing/Temporary/LastTest.log
+
+  wasm-and-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: latest
+      - name: Configure WebAssembly
+        run: emcmake cmake -S . -B build-wasm -DPROOFMATH_BUILD_WASM=ON -DCMAKE_BUILD_TYPE=Release
+      - name: Build WebAssembly
+        run: cmake --build build-wasm --config Release
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+      - name: Install Frontend Dependencies
+        working-directory: web
+        run: npm ci
+      - name: Typecheck and Lint
+        working-directory: web
+        run: npm run typecheck && npm run lint
+      - name: Run Frontend & WASM Integration Tests
+        working-directory: web
+        run: npm test
+      - name: Build Production Bundle
+        working-directory: web
+        run: npm run build
+      - name: Build Native CLI for Parity Check
+        run: cmake -S . -B build-native -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release && cmake --build build-native --config Release
+      - name: Run Native/WASM Parity Tests
+        working-directory: web
+        run: npm run test:parity

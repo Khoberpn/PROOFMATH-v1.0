@@ -1,0 +1,18 @@
+{
+  "name": "PRD Descriptive Statistics Singleton",
+  "operationId": "stats.describe",
+  "input": {
+    "values": [7]
+  },
+  "expected": {
+    "status": 0,
+    "state": 1,
+    "count": 1,
+    "min": 7,
+    "max": 7,
+    "mean": 7,
+    "median": 7,
+    "popVariance": 0,
+    "sampleDefined": false
+  }
+}

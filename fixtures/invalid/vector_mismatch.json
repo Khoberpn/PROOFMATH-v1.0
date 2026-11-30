@@ -1,0 +1,12 @@
+{
+  "name": "PRD Vector Length Mismatch",
+  "operationId": "vector.add",
+  "input": {
+    "a": [1, 2],
+    "b": [3, 4, 5]
+  },
+  "expected": {
+    "status": 3,
+    "state": 2
+  }
+}

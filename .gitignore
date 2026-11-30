@@ -1,0 +1,25 @@
+# Build outputs
+build/
+build-wasm/
+build-native/
+build-release/
+*.exe
+*.obj
+*.o
+*.a
+*.lib
+*.pdb
+*.ilk
+
+# Frontend dependencies and build artifacts
+web/node_modules/
+web/dist/
+web/.vite/
+*.tsbuildinfo
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

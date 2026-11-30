@@ -1,0 +1,13 @@
+{
+  "name": "PRD Singular Linear System",
+  "operationId": "linear.solve",
+  "input": {
+    "n": 2,
+    "a": [1, 2, 2, 4],
+    "b": [3, 6]
+  },
+  "expected": {
+    "status": 6,
+    "state": 2
+  }
+}

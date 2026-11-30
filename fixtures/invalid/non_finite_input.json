@@ -1,0 +1,11 @@
+{
+  "name": "PRD Non-Finite Input Rejection",
+  "operationId": "vector.norm",
+  "input": {
+    "a": [1, "NaN", 3]
+  },
+  "expected": {
+    "status": 4,
+    "state": 2
+  }
+}

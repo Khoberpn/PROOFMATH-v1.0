@@ -1,0 +1,12 @@
+{
+  "name": "PRD Vector Euclidean Norm",
+  "operationId": "vector.norm",
+  "input": {
+    "a": [3, 4]
+  },
+  "expected": {
+    "status": 0,
+    "state": 0,
+    "scalar": 5
+  }
+}

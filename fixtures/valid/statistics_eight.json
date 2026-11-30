@@ -1,0 +1,19 @@
+{
+  "name": "PRD Descriptive Statistics (8 values)",
+  "operationId": "stats.describe",
+  "input": {
+    "values": [2, 4, 4, 4, 5, 5, 7, 9]
+  },
+  "expected": {
+    "status": 0,
+    "state": 0,
+    "count": 8,
+    "min": 2,
+    "max": 9,
+    "mean": 5,
+    "median": 4.5,
+    "popVariance": 4,
+    "sampleVariance": 4.571428571428571,
+    "sampleDefined": true
+  }
+}

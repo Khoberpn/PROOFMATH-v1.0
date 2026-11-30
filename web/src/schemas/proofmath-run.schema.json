@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://proofmath.local/schemas/proofmath-run-1.0.json",
+  "title": "PROOFMATH Run Record v1.0",
+  "type": "object",
+  "required": [
+    "format",
+    "schemaVersion",
+    "run",
+    "input",
+    "parameters",
+    "result",
+    "verification",
+    "integrity"
+  ],
+  "properties": {
+    "format": { "const": "proofmath-run" },
+    "schemaVersion": { "const": "1.0" },
+    "run": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "note",
+        "createdAt",
+        "appVersion",
+        "engineVersion",
+        "engineBuildId",
+        "target",
+        "runtimeInfo",
+        "operationId",
+        "algorithmId",
+        "algorithmVersion"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "note": { "type": "string" },
+        "experimentId": { "type": "string" },
+        "createdAt": { "type": "string", "minLength": 1 },
+        "appVersion": { "type": "string", "minLength": 1 },
+        "engineVersion": { "type": "string", "minLength": 1 },
+        "engineBuildId": { "type": "string", "minLength": 1 },
+        "target": { "enum": ["wasm", "native"] },
+        "runtimeInfo": { "type": "string" },
+        "operationId": {
+          "enum": [
+            "vector.add",
+            "vector.subtract",
+            "vector.dot",
+            "vector.norm",
+            "matrix.add",
+            "matrix.subtract",
+            "matrix.multiply",
+            "matrix.transpose",
+            "linear.solve",
+            "stats.describe"
+          ]
+        },
+        "algorithmId": { "type": "string", "minLength": 1 },
+        "algorithmVersion": { "type": "string", "minLength": 1 },
+        "label": { "type": "string" },
+        "unit": { "type": "string" }
+      }
+    },
+    "input": { "type": "object" },
+    "parameters": { "type": "object" },
+    "result": { "type": "object" },
+    "verification": {
+      "type": "object",
+      "required": ["state", "summary", "warnings", "checks"],
+      "properties": {
+        "state": { "enum": ["VERIFIED", "WARNING", "FAILED", "NOT_APPLICABLE"] },
+        "summary": { "type": "string" },
+        "warnings": { "type": "array", "items": { "type": "string" } },
+        "checks": { "type": "array" }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "required": ["canonicalization", "hashAlgorithm", "inputFingerprint", "payloadHash"],
+      "properties": {
+        "canonicalization": { "const": "RFC8785-JCS" },
+        "hashAlgorithm": { "const": "SHA-256" },
+        "inputFingerprint": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "payloadHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}
